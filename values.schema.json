@@ -100,7 +100,7 @@
             }
           },
           "if": {
-            "properties": { "enabled": { "const": true } }
+            "required": ["enabled"], "properties": { "enabled": { "const": true } }
           },
           "then": {
             "required": ["hosts"],
@@ -136,7 +136,7 @@
             }
           },
           "if": {
-            "properties": { "enabled": { "const": true } }
+            "required": ["enabled"], "properties": { "enabled": { "const": true } }
           },
           "then": {
             "properties": {
@@ -440,7 +440,7 @@
         "password": { "type": "string" }
       },
       "if": {
-        "properties": { "enabled": { "const": true } }
+        "required": ["enabled"], "properties": { "enabled": { "const": true } }
       },
       "then": {
         "required": ["uri", "username"]
