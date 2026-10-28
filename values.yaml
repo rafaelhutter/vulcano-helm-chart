@@ -662,7 +662,9 @@ rabbitmq:
 
 # RBAC Configuration
 rbac:
-  create: true
+  # -- Create a ClusterRole for pod/log reads. No Vulcano component uses it, and it needs
+  # cluster-admin rights to install, so it is off by default.
+  create: false
 
 # Service Account
 serviceAccount:

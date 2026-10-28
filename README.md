@@ -1099,7 +1099,7 @@ You don't need to configure anything to get both — the chart's `vulcano.mongod
 | rabbitmq.replicaCount | int | `1` | Number of RabbitMQ replicas. 1 = single node (default); scale up for HA — clustering is pre-enabled (peerDiscoveryK8sPlugin) so >1 forms a real cluster, not split-brain. The classic priority job queue isn't message-replicated, but the server rebuilds it from the DB, so in-flight jobs re-queue after a node failure. |
 | rabbitmq.service.type | string | `"NodePort"` | RabbitMQ service type (ClusterIP, NodePort, LoadBalancer) |
 | rabbitmq.virtualHost | string | `""` | RabbitMQ virtual host. Empty = the broker default "/". Set a per-instance vhost (e.g. "vulcano-test") to isolate this instance's queues on a shared broker; the vhost must already exist there and the render nodes must use the same one. |
-| rbac.create | bool | `true` |  |
+| rbac.create | bool | `false` | Create a ClusterRole for pod/log reads. No Vulcano component uses it, and it needs cluster-admin rights to install, so it is off by default. |
 | securityContext.fsGroup | int | `1001` |  |
 | securityContext.runAsNonRoot | bool | `true` |  |
 | securityContext.runAsUser | int | `1001` |  |
