@@ -453,6 +453,34 @@ The `smb.csi.k8s.io` driver accepts both `DOMAIN\user` and `user@DOMAIN`
 formats. Use double-backslash in YAML — single backslash is a YAML escape
 character.
 
+### Java proxy settings
+
+The chart has no dedicated proxy field. Pass the standard Java proxy
+properties as JVM options through `vulcano.extraEnvVars` and
+`JAVA_TOOL_OPTIONS`; the JVM reads this variable at startup:
+
+```yaml
+vulcano:
+  extraEnvVars:
+    - name: JAVA_TOOL_OPTIONS
+      value: >-
+        -Dhttp.proxyHost=proxy.example.com
+        -Dhttp.proxyPort=8080
+        -Dhttps.proxyHost=proxy.example.com
+        -Dhttps.proxyPort=8080
+        -Dhttp.nonProxyHosts=localhost|127.0.0.1|10.*|*.svc.cluster.local
+```
+
+- `http.nonProxyHosts` applies to HTTP **and** HTTPS. Separate entries with
+  `|`; a `*` wildcard works only at the start or end of an entry. Add every
+  internal host Vulcano calls directly (e.g. Helmut, Keycloak, webhook targets).
+- Use `JAVA_TOOL_OPTIONS`, not `JAVA_OPTS`: the image keeps its memory flags in
+  `JAVA_OPTS`, and overriding it drops them.
+- Check: the vulcano pod log starts with `Picked up JAVA_TOOL_OPTIONS: …`.
+- **Rancher:** open the App / Helm release (**Apps → Installed Apps →** the
+  Vulcano release **→ ⋮ → Edit/Upgrade**), select **Edit YAML**, add the block
+  under `vulcano.extraEnvVars` (keep existing entries), then **Upgrade**.
+
 ### Shared Services / Multi-Instance Deployment
 
 You can deploy MongoDB and RabbitMQ **once** into a shared namespace (e.g. `vulcano-common`) and then point multiple independent Vulcano instances to those services. This avoids running a separate database stack per customer / environment.
@@ -1145,7 +1173,7 @@ You don't need to configure anything to get both — the chart's `vulcano.mongod
 | vulcano.completedWebhook | string | `""` | HTTP webhook URL for NOTIFICATION purposes only - receives completed asset data but cannot modify it |
 | vulcano.createAssetInterceptor | string | `""` | HTTP endpoint URL that will be called when a new asset is created |
 | vulcano.enabled | bool | `true` |  |
-| vulcano.extraEnvVars | list | `[]` | Additional environment variables injected into the vulcano container. Useful for settings the chart does not expose directly. |
+| vulcano.extraEnvVars | list | `[]` | Additional environment variables injected into the vulcano container. Useful for settings the chart does not expose directly, e.g. a Java HTTP proxy via `JAVA_TOOL_OPTIONS` (the chart has no dedicated proxy field). |
 | vulcano.extraInitContainers | list | `[]` | Extra initContainers for the vulcano pod. Use `restartPolicy: Always` for a native sidecar (e.g. a FUSE client that mounts a cloud drive into a shared volume). |
 | vulcano.extraVolumeMounts | list | `[]` | Extra volumeMounts for the vulcano container, e.g. a sidecar's FUSE mount. |
 | vulcano.extraVolumes | list | `[]` | Extra pod volumes for the vulcano pod (any volume type, e.g. emptyDir). |

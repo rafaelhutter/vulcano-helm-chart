@@ -293,7 +293,8 @@ vulcano:
     existingSecretKey: "license-key"
 
   # -- Additional environment variables injected into the vulcano container.
-  # Useful for settings the chart does not expose directly.
+  # Useful for settings the chart does not expose directly, e.g. a Java HTTP
+  # proxy via `JAVA_TOOL_OPTIONS` (the chart has no dedicated proxy field).
   extraEnvVars: []
   # - name: CUSTOM_VAR
   #   value: "custom-value"
@@ -302,6 +303,14 @@ vulcano:
   #     secretKeyRef:
   #       name: my-secret
   #       key: secret-key
+  # Java proxy (http.nonProxyHosts covers HTTP and HTTPS):
+  # - name: JAVA_TOOL_OPTIONS
+  #   value: >-
+  #     -Dhttp.proxyHost=proxy.example.com
+  #     -Dhttp.proxyPort=8080
+  #     -Dhttps.proxyHost=proxy.example.com
+  #     -Dhttps.proxyPort=8080
+  #     -Dhttp.nonProxyHosts=localhost|127.0.0.1|10.*|*.svc.cluster.local
 
   # -- Extra initContainers for the vulcano pod. Use `restartPolicy: Always` for a
   # native sidecar (e.g. a FUSE client that mounts a cloud drive into a shared volume).
