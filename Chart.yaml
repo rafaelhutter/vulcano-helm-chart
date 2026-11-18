@@ -2,11 +2,19 @@ apiVersion: v2
 name: vulcano
 description: Vulcano - Complete application deployment with MongoDB, RabbitMQ, and optional CSI driver
 type: application
-version: 1.10.0
+version: 1.10.1
 appVersion: "2026.1.22"
 home: https://github.com/rafaelhutter/vulcano-helm-chart
 sources:
   - https://github.com/rafaelhutter/vulcano-helm-chart
+annotations:
+  artifacthub.io/containsSecurityUpdates: "true"
+  artifacthub.io/changes: |
+    - kind: security
+      description: "IMPORTANT SECURITY UPDATE. Java4Shell (CVE-2026-114938) and ten more OpenJDK CVEs allow remote code execution. Update the Vulcano image to 2026.2.35 (staging line) or 2026.2.21.1 (main line), built on Corretto 21.0.13.1.2. Roll out as soon as possible."
+      links:
+        - name: Heise report
+          url: https://www.heise.de/news/Java4Shell-Gefaehrlicher-Bug-in-Java-11528499.html
 maintainers:
   - name: Moovit
     email: support@moovit.de
