@@ -23,6 +23,14 @@ Vulcano - Complete application deployment with MongoDB, RabbitMQ, and optional C
 | oci://registry-1.docker.io/cloudpirates | mongodb(mongodb) | 0.10.3 |
 | oci://registry-1.docker.io/cloudpirates | rabbitmq(rabbitmq) | 0.2.12 |
 
+> [!IMPORTANT]
+> **Security update, roll out as soon as possible (17 Nov 2026).** OpenJDK has eleven new CVEs, among them
+> "Java4Shell" (CVE-2026-114938, CVSS 9.2). They allow remote code execution, and every Vulcano image on
+> Java 17 or 21 is affected. Set `images.vulcano.tag` to **2026.2.37 or newer**. That build runs Corretto
+> 21.0.13.1.2 and also fixes HIGH CVEs in Jackson, Guava and lz4-java. The main line fixes only the Java
+> issue: **2026.2.21.1**. Older tags stay vulnerable; this chart still defaults to the old `2026.1.22`.
+> Chart 1.10.1 changes no template. See the [report](https://www.heise.de/news/Java4Shell-Gefaehrlicher-Bug-in-Java-11528499.html).
+
 ## Installation
 
 You can either pull the packaged chart from the GitHub Pages helm repo, or clone the source tree and install from disk. Either way, all real credentials live in `install-values.yaml`, which is **gitignored** and never committed.

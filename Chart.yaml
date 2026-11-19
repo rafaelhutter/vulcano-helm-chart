@@ -11,7 +11,7 @@ annotations:
   artifacthub.io/containsSecurityUpdates: "true"
   artifacthub.io/changes: |
     - kind: security
-      description: "IMPORTANT SECURITY UPDATE. Java4Shell (CVE-2026-114938) and ten more OpenJDK CVEs allow remote code execution. Update the Vulcano image to 2026.2.35 (staging line) or 2026.2.21.1 (main line), built on Corretto 21.0.13.1.2. Roll out as soon as possible."
+      description: "IMPORTANT SECURITY UPDATE. Java4Shell (CVE-2026-114938) and ten more OpenJDK CVEs allow remote code execution. Set the Vulcano image to 2026.2.37 or newer (staging line), or 2026.2.21.1 (main line, Java fix only). Both run Corretto 21.0.13.1.2. Roll out as soon as possible."
       links:
         - name: Heise report
           url: https://www.heise.de/news/Java4Shell-Gefaehrlicher-Bug-in-Java-11528499.html
