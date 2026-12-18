@@ -29,7 +29,8 @@ Vulcano - Complete application deployment with MongoDB, RabbitMQ, and optional C
 > Java 17 or 21 is affected. Set `images.vulcano.tag` to **2026.2.37 or newer**. That build runs Corretto
 > 21.0.13.1.2 and also fixes HIGH CVEs in Jackson, Guava and lz4-java. The main line fixes only the Java
 > issue: **2026.2.21.1**. Older tags stay vulnerable; this chart still defaults to the old `2026.1.22`.
-> Chart 1.10.1 changes no template. See the [report](https://www.heise.de/news/Java4Shell-Gefaehrlicher-Bug-in-Java-11528499.html).
+> Chart 1.10.1 also exposes only the `health` actuator endpoint by default. To keep others (e.g. `prometheus`), set
+> `management.endpoints.web.exposure.include`. See the [report](https://www.heise.de/news/Java4Shell-Gefaehrlicher-Bug-in-Java-11528499.html).
 
 ## Installation
 
@@ -1046,7 +1047,7 @@ You don't need to configure anything to get both — the chart's `vulcano.mongod
 | management.endpoint.health.group.readiness.include | string | `"rabbit,diskSpace,mongo,ping"` | Components to include in the readiness health check |
 | management.endpoint.health.showDetails | string | `"never"` | When to show full health details. Health is public (probes), and its details list the Mongo databases, disk and broker versions, so keep "never" unless only admins can reach it. |
 | management.endpoint.prometheus.enabled | string | `"true"` | Enable the Prometheus actuator endpoint |
-| management.endpoints.web.exposure.include | string | `"health,beans,loggers,env,prometheus,metrics"` | Comma-separated list of actuator endpoints to expose via web |
+| management.endpoints.web.exposure.include | string | `"health"` | Comma-separated list of actuator endpoints to expose via web. Keep it "health": the others are public through the ingress and leak data |
 | management.health.livenessstate.enabled | string | `"true"` | Enable the liveness state health indicator |
 | management.health.readinessstate.enabled | string | `"true"` | Enable the readiness state health indicator |
 | management.metrics.distribution.percentilesHistogram | string | `"true"` |  |

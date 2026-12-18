@@ -21,7 +21,7 @@ data:
   spring.aop.auto: "false"
 
   # Management/Metrics Configuration
-  management.endpoints.web.exposure.include: {{ .Values.management.endpoints.web.exposure.include | default "health,beans,loggers,env,prometheus,metrics" | quote }}
+  management.endpoints.web.exposure.include: {{ .Values.management.endpoints.web.exposure.include | default "health" | quote }}
   management.endpoint.caches.enabled: {{ .Values.management.endpoint.caches.enabled | default "true" | quote }}
   management.endpoint.prometheus.enabled: {{ .Values.management.endpoint.prometheus.enabled | default "true" | quote }}
   management.prometheus.metrics.export.enabled: {{ .Values.management.prometheus.metrics.export.enabled | default "true" | quote }}

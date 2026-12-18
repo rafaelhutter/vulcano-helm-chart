@@ -720,8 +720,9 @@ management:
   endpoints:
     web:
       exposure:
-        # -- Comma-separated list of actuator endpoints to expose via web
-        include: "health,beans,loggers,env,prometheus,metrics"
+        # -- Comma-separated list of actuator endpoints to expose via web. Keep it "health":
+        # the others are public through the ingress and leak data
+        include: "health"
   endpoint:
     caches:
       # -- Enable the caches actuator endpoint

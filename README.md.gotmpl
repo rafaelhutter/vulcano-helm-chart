@@ -18,7 +18,8 @@
 > Java 17 or 21 is affected. Set `images.vulcano.tag` to **2026.2.37 or newer**. That build runs Corretto
 > 21.0.13.1.2 and also fixes HIGH CVEs in Jackson, Guava and lz4-java. The main line fixes only the Java
 > issue: **2026.2.21.1**. Older tags stay vulnerable; this chart still defaults to the old `2026.1.22`.
-> Chart 1.10.1 changes no template. See the [report](https://www.heise.de/news/Java4Shell-Gefaehrlicher-Bug-in-Java-11528499.html).
+> Chart 1.10.1 also exposes only the `health` actuator endpoint by default. To keep others (e.g. `prometheus`), set
+> `management.endpoints.web.exposure.include`. See the [report](https://www.heise.de/news/Java4Shell-Gefaehrlicher-Bug-in-Java-11528499.html).
 
 ## Installation
 
