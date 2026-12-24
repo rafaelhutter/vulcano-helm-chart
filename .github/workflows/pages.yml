@@ -37,7 +37,10 @@ jobs:
           for tag in $(gh release list --limit 500 --json tagName -q '.[].tagName'); do
             gh release download "$tag" --pattern 'vulcano-*.tgz' --dir public --clobber
           done
-          cp vulcano-*.tgz public/ 2>/dev/null || true
+          # A package that ships a local values file must never be published again.
+          for pkg in public/*.tgz; do
+            if tar tzf "$pkg" | grep '/custom-values\.yaml$' >/dev/null; then rm "$pkg"; fi
+          done
           helm package . --destination public
           helm repo index public --url https://rafaelhutter.github.io/vulcano-helm-chart
 
