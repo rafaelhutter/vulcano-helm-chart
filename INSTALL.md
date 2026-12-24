@@ -118,7 +118,7 @@ kubectl create namespace vulcano-app
 
 # Install the chart
 helm install vulcano rafaelhutter/vulcano \
-  --version 1.3.0 \
+  --version 1.10.1 \
   -n vulcano-app \
   -f custom-values.yaml
 ```

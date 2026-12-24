@@ -1,6 +1,6 @@
 # vulcano
 
-![Version: 1.10.0](https://img.shields.io/badge/Version-1.10.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 2026.1.22](https://img.shields.io/badge/AppVersion-2026.1.22-informational?style=flat-square)
+![Version: 1.10.1](https://img.shields.io/badge/Version-1.10.1-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 2026.1.22](https://img.shields.io/badge/AppVersion-2026.1.22-informational?style=flat-square)
 
 Vulcano - Complete application deployment with MongoDB, RabbitMQ, and optional CSI driver
 
@@ -435,7 +435,7 @@ cleanly:
 
 ```bash
 helm upgrade --install vulcano vulcano-helm-chart/vulcano \
-  --version 1.3.0 -n vulcano-app \
+  --version 1.10.1 -n vulcano-app \
   -f values.yaml -f values.secret.yaml \
   --dry-run=server
 ```
