@@ -28,6 +28,7 @@
 /index.yaml
 /public/
 /check-values.sh
+/custom-values.yaml
 deployments/
 .claude/
 Backup SRG/
